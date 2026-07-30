@@ -1,5 +1,5 @@
 import { Clock, PhoneCall, Smile, Ticket } from 'lucide-react'
-import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { Area, AreaChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { StatCard } from '../components/StatCard'
 import { Badge, Card, PageHeader, Table } from '../components/ui'
 import { agents, tickets, volumeByHour } from '../data/mockData'
@@ -46,6 +46,7 @@ export function Dashboard() {
                 <XAxis dataKey="hour" tickLine={false} axisLine={false} fontSize={12} stroke="#94a3b8" />
                 <YAxis tickLine={false} axisLine={false} fontSize={12} stroke="#94a3b8" />
                 <Tooltip />
+                <Legend verticalAlign="bottom" iconType="circle" />
                 <Area type="monotone" dataKey="voice" stackId="1" stroke="#2c4ddb" fill="#c7d5ff" />
                 <Area type="monotone" dataKey="chat" stackId="1" stroke="#0ea5e9" fill="#bae6fd" />
                 <Area type="monotone" dataKey="email" stackId="1" stroke="#14b8a6" fill="#ccfbf1" />
