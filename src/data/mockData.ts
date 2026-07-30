@@ -1,4 +1,4 @@
-import type { Agent, Call, Contact, Lead, Ticket } from '../types'
+import type { Agent, ChannelIntegration, Call, Contact, Conversation, Lead, Ticket } from '../types'
 
 export const tickets: Ticket[] = [
   { id: 'TCK-4821', subject: 'Duplicate charge on invoice #99213', customer: 'Marisol Vega', account: 'Northwind Retail', channel: 'voice', priority: 'urgent', status: 'escalated', agent: 'Dan Okoye', slaMinutesLeft: 12, updatedAt: '2 min ago' },
@@ -9,6 +9,8 @@ export const tickets: Ticket[] = [
   { id: 'TCK-4809', subject: 'Complaint about agent tone', customer: 'Samir Haddad', account: 'Helios Energy', channel: 'social', priority: 'high', status: 'escalated', agent: 'Aisha Rahman', slaMinutesLeft: 44, updatedAt: '1 hr ago' },
   { id: 'TCK-4802', subject: 'Bulk order pricing question', customer: 'Nina Brooks', account: 'Bluewave Logistics', channel: 'chat', priority: 'medium', status: 'open', agent: 'Marco Silva', slaMinutesLeft: 95, updatedAt: '2 hr ago' },
   { id: 'TCK-4798', subject: 'Service outage follow-up', customer: 'Owen Fitzgerald', account: 'Vertex Health', channel: 'voice', priority: 'high', status: 'pending', agent: 'Yuki Tanaka', slaMinutesLeft: 60, updatedAt: '3 hr ago' },
+  { id: 'TCK-4794', subject: 'Delivery window change request', customer: 'Priya Nair', account: 'Bluewave Logistics', channel: 'sms', priority: 'low', status: 'open', agent: 'Marco Silva', slaMinutesLeft: 150, updatedAt: '4 hr ago' },
+  { id: 'TCK-4791', subject: 'WhatsApp receipt not delivered', customer: 'Marisol Vega', account: 'Northwind Retail', channel: 'whatsapp', priority: 'medium', status: 'open', agent: 'Dan Okoye', slaMinutesLeft: 72, updatedAt: '4 hr ago' },
 ]
 
 export const contacts: Contact[] = [
@@ -45,15 +47,104 @@ export const agents: Agent[] = [
   { id: 'AG-04', name: 'Yuki Tanaka', team: 'Tier 1 Voice', state: 'break', handledToday: 22, avgHandleSeconds: 289, csat: 4.8 },
 ]
 
+export const integrations: ChannelIntegration[] = [
+  { id: 'INT-WA', name: 'WhatsApp Business', channel: 'whatsapp', handle: '+1 415 555 0100', status: 'connected', inboundToday: 214, avgFirstResponseSeconds: 48, provider: 'Meta Cloud API' },
+  { id: 'INT-SMS', name: 'SMS long code', channel: 'sms', handle: '+1 415 555 0143', status: 'connected', inboundToday: 96, avgFirstResponseSeconds: 92, provider: 'Twilio' },
+  { id: 'INT-VOICE', name: 'Voice / SIP trunk', channel: 'voice', handle: 'sip:support@nexa.example', status: 'connected', inboundToday: 546, avgFirstResponseSeconds: 21, provider: 'Amazon Connect' },
+  { id: 'INT-MAIL', name: 'Support mailbox', channel: 'email', handle: 'support@nexa.example', status: 'degraded', inboundToday: 174, avgFirstResponseSeconds: 1860, provider: 'Google Workspace' },
+  { id: 'INT-CHAT', name: 'Website live chat', channel: 'chat', handle: 'nexa.example/help', status: 'connected', inboundToday: 280, avgFirstResponseSeconds: 34, provider: 'Nexa Web SDK' },
+  { id: 'INT-FB', name: 'Messenger', channel: 'social', handle: '@nexaretailcare', status: 'connected', inboundToday: 41, avgFirstResponseSeconds: 210, provider: 'Meta Cloud API' },
+  { id: 'INT-IG', name: 'Instagram DM', channel: 'social', handle: '@nexa.care', status: 'disconnected', inboundToday: 0, avgFirstResponseSeconds: 0, provider: 'Meta Cloud API' },
+  { id: 'INT-TG', name: 'Telegram bot', channel: 'chat', handle: '@nexa_support_bot', status: 'disconnected', inboundToday: 0, avgFirstResponseSeconds: 0, provider: 'Telegram Bot API' },
+]
+
+export const conversations: Conversation[] = [
+  {
+    id: 'CV-7001',
+    customer: 'Marisol Vega',
+    account: 'Northwind Retail',
+    channel: 'whatsapp',
+    handle: '+1 415 555 0119',
+    unread: 2,
+    lastMessageAt: '2 min ago',
+    assignedTo: 'Dan Okoye',
+    messages: [
+      { id: 'M1', author: 'customer', body: 'Hi, I was charged twice for invoice #99213.', sentAt: '10:41' },
+      { id: 'M2', author: 'agent', body: 'Thanks for flagging that - checking the billing record now.', sentAt: '10:43' },
+      { id: 'M3', author: 'system', body: 'Ticket TCK-4821 linked to this conversation.', sentAt: '10:43' },
+      { id: 'M4', author: 'customer', body: 'Sending the receipt screenshot as well.', sentAt: '10:46' },
+      { id: 'M5', author: 'customer', body: 'Any update? The duplicate is still showing.', sentAt: '10:52' },
+    ],
+  },
+  {
+    id: 'CV-7002',
+    customer: 'Tobias Lund',
+    account: 'Helios Energy',
+    channel: 'chat',
+    handle: 'nexa.example/help',
+    unread: 0,
+    lastMessageAt: '9 min ago',
+    assignedTo: 'Aisha Rahman',
+    messages: [
+      { id: 'M1', author: 'customer', body: 'The portal password reset email never arrives.', sentAt: '10:30' },
+      { id: 'M2', author: 'agent', body: 'I have triggered a manual reset - please check your inbox.', sentAt: '10:35' },
+      { id: 'M3', author: 'customer', body: 'Got it, thanks.', sentAt: '10:37' },
+    ],
+  },
+  {
+    id: 'CV-7003',
+    customer: 'Priya Nair',
+    account: 'Bluewave Logistics',
+    channel: 'sms',
+    handle: '+91 22 5550 8841',
+    unread: 1,
+    lastMessageAt: '24 min ago',
+    assignedTo: 'Marco Silva',
+    messages: [
+      { id: 'M1', author: 'customer', body: 'Refund status for order 55-2213?', sentAt: '10:05' },
+      { id: 'M2', author: 'agent', body: 'Refund was approved and lands in 3-5 business days.', sentAt: '10:12' },
+      { id: 'M3', author: 'customer', body: 'Can you send written confirmation?', sentAt: '10:22' },
+    ],
+  },
+  {
+    id: 'CV-7004',
+    customer: 'Samir Haddad',
+    account: 'Helios Energy',
+    channel: 'social',
+    handle: '@nexaretailcare',
+    unread: 0,
+    lastMessageAt: '1 hr ago',
+    assignedTo: 'Aisha Rahman',
+    messages: [
+      { id: 'M1', author: 'customer', body: 'Posting here because the call went nowhere.', sentAt: '09:40' },
+      { id: 'M2', author: 'agent', body: 'Apologies for that - moving this to a private thread.', sentAt: '09:44' },
+    ],
+  },
+  {
+    id: 'CV-7005',
+    customer: 'Owen Fitzgerald',
+    account: 'Vertex Health',
+    channel: 'email',
+    handle: 'support@nexa.example',
+    unread: 0,
+    lastMessageAt: '3 hr ago',
+    assignedTo: 'Yuki Tanaka',
+    messages: [
+      { id: 'M1', author: 'customer', body: 'Following up on the outage postmortem.', sentAt: '07:55' },
+      { id: 'M2', author: 'agent', body: 'The report is being finalised and lands today.', sentAt: '08:20' },
+    ],
+  },
+]
+
 export const volumeByHour = [
-  { hour: '08:00', voice: 42, chat: 18, email: 12 },
-  { hour: '09:00', voice: 66, chat: 31, email: 20 },
-  { hour: '10:00', voice: 81, chat: 44, email: 25 },
-  { hour: '11:00', voice: 74, chat: 39, email: 31 },
-  { hour: '12:00', voice: 58, chat: 27, email: 28 },
-  { hour: '13:00', voice: 63, chat: 33, email: 22 },
-  { hour: '14:00', voice: 88, chat: 47, email: 19 },
-  { hour: '15:00', voice: 79, chat: 41, email: 17 },
+  { hour: '08:00', voice: 42, chat: 18, whatsapp: 15, email: 12 },
+  { hour: '09:00', voice: 66, chat: 31, whatsapp: 24, email: 20 },
+  { hour: '10:00', voice: 81, chat: 44, whatsapp: 38, email: 25 },
+  { hour: '11:00', voice: 74, chat: 39, whatsapp: 33, email: 31 },
+  { hour: '12:00', voice: 58, chat: 27, whatsapp: 26, email: 28 },
+  { hour: '13:00', voice: 63, chat: 33, whatsapp: 29, email: 22 },
+  { hour: '14:00', voice: 88, chat: 47, whatsapp: 31, email: 19 },
+  { hour: '15:00', voice: 79, chat: 41, whatsapp: 18, email: 17 },
 ]
 
 export const csatTrend = [
@@ -69,6 +160,8 @@ export const csatTrend = [
 export const channelMix = [
   { name: 'Voice', value: 546 },
   { name: 'Chat', value: 280 },
+  { name: 'WhatsApp', value: 214 },
   { name: 'Email', value: 174 },
+  { name: 'SMS', value: 96 },
   { name: 'Social', value: 62 },
 ]

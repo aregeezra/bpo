@@ -1,6 +1,6 @@
 export type TicketStatus = 'open' | 'pending' | 'escalated' | 'resolved'
 export type TicketPriority = 'low' | 'medium' | 'high' | 'urgent'
-export type Channel = 'voice' | 'email' | 'chat' | 'social'
+export type Channel = 'voice' | 'email' | 'chat' | 'social' | 'whatsapp' | 'sms'
 
 export interface Ticket {
   id: string
@@ -46,6 +46,38 @@ export interface Call {
   disposition: 'resolved' | 'callback' | 'transferred' | 'dropped'
   startedAt: string
   csat: number | null
+}
+
+export type IntegrationStatus = 'connected' | 'degraded' | 'disconnected'
+
+export interface ChannelIntegration {
+  id: string
+  name: string
+  channel: Channel
+  handle: string
+  status: IntegrationStatus
+  inboundToday: number
+  avgFirstResponseSeconds: number
+  provider: string
+}
+
+export interface ConversationMessage {
+  id: string
+  author: 'customer' | 'agent' | 'system'
+  body: string
+  sentAt: string
+}
+
+export interface Conversation {
+  id: string
+  customer: string
+  account: string
+  channel: Channel
+  handle: string
+  unread: number
+  lastMessageAt: string
+  assignedTo: string
+  messages: ConversationMessage[]
 }
 
 export interface Agent {

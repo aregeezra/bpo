@@ -49,6 +49,7 @@ export function Dashboard() {
                 <Legend verticalAlign="bottom" iconType="circle" />
                 <Area type="monotone" dataKey="voice" stackId="1" stroke="#2c4ddb" fill="#c7d5ff" />
                 <Area type="monotone" dataKey="chat" stackId="1" stroke="#0ea5e9" fill="#bae6fd" />
+                <Area type="monotone" dataKey="whatsapp" stackId="1" stroke="#059669" fill="#d1fae5" />
                 <Area type="monotone" dataKey="email" stackId="1" stroke="#14b8a6" fill="#ccfbf1" />
               </AreaChart>
             </ResponsiveContainer>

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Badge, Card, PageHeader, Table } from '../components/ui'
 import { tickets } from '../data/mockData'
+import { channelMeta } from '../lib/channels'
 import type { TicketStatus } from '../types'
 import { priorityTone, statusTone } from '../lib/format'
 
@@ -52,7 +53,7 @@ export function Tickets() {
               <td className="whitespace-nowrap px-3 py-3 font-medium text-brand-700">{ticket.id}</td>
               <td className="px-3 py-3 text-slate-700">{ticket.subject}</td>
               <td className="whitespace-nowrap px-3 py-3 text-slate-600">{ticket.customer}</td>
-              <td className="px-3 py-3 capitalize text-slate-500">{ticket.channel}</td>
+              <td className="whitespace-nowrap px-3 py-3 text-slate-500">{channelMeta[ticket.channel].label}</td>
               <td className="px-3 py-3">
                 <Badge tone={priorityTone(ticket.priority)}>{ticket.priority}</Badge>
               </td>

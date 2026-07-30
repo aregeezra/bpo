@@ -17,7 +17,7 @@ import { Card, PageHeader, Table } from '../components/ui'
 import { agents, channelMix, csatTrend } from '../data/mockData'
 import { formatDuration } from '../lib/format'
 
-const pieColors = ['#2c4ddb', '#0ea5e9', '#14b8a6', '#f59e0b']
+const pieColors = ['#2c4ddb', '#0ea5e9', '#059669', '#14b8a6', '#7c3aed', '#f59e0b']
 
 export function Reports() {
   return (

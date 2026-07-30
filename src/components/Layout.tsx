@@ -4,6 +4,8 @@ import {
   LayoutDashboard,
   LifeBuoy,
   LogOut,
+  MessagesSquare,
+  Plug,
   PhoneCall,
   Search,
   Target,
@@ -15,11 +17,13 @@ import { useAuth } from '../auth/authContext'
 
 const nav = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { to: '/inbox', label: 'Inbox', icon: MessagesSquare },
   { to: '/tickets', label: 'Tickets', icon: LifeBuoy },
   { to: '/contacts', label: 'Contacts', icon: Users },
   { to: '/leads', label: 'Leads', icon: Target },
   { to: '/calls', label: 'Call log', icon: PhoneCall },
   { to: '/reports', label: 'Reports', icon: TrendingUp },
+  { to: '/integrations', label: 'Channels', icon: Plug },
 ]
 
 export function Layout() {
