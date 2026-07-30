@@ -1,5 +1,17 @@
-import { Bell, CircleUser, LayoutDashboard, LifeBuoy, PhoneCall, Search, Target, TrendingUp, Users } from 'lucide-react'
+import {
+  Bell,
+  CircleUser,
+  LayoutDashboard,
+  LifeBuoy,
+  LogOut,
+  PhoneCall,
+  Search,
+  Target,
+  TrendingUp,
+  Users,
+} from 'lucide-react'
 import { NavLink, Outlet } from 'react-router-dom'
+import { useAuth } from '../auth/authContext'
 
 const nav = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard },
@@ -11,6 +23,8 @@ const nav = [
 ]
 
 export function Layout() {
+  const { user, signOut } = useAuth()
+
   return (
     <div className="flex min-h-screen">
       <aside className="hidden w-60 shrink-0 flex-col border-r border-slate-200 bg-white lg:flex">
@@ -65,9 +79,17 @@ export function Layout() {
           <div className="flex items-center gap-2 border-l border-slate-200 pl-4">
             <CircleUser size={28} className="text-slate-400" />
             <div className="hidden sm:block">
-              <p className="text-sm font-medium text-slate-800">Ezra Arege</p>
-              <p className="text-xs text-slate-500">Operations Lead</p>
+              <p className="text-sm font-medium text-slate-800">{user?.name}</p>
+              <p className="text-xs text-slate-500">{user?.role}</p>
             </div>
+            <button
+              type="button"
+              onClick={signOut}
+              className="ml-1 rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-700"
+              aria-label="Sign out"
+            >
+              <LogOut size={18} />
+            </button>
           </div>
         </header>
         <main className="flex-1 overflow-y-auto p-6">

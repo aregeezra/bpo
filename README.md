@@ -5,6 +5,7 @@ React, TypeScript and Tailwind CSS. All data is mocked in `src/data/mockData.ts`
 
 ## Screens
 
+- **Login** - split-panel sign-in; the six app routes are gated and redirect to `/login`
 - **Dashboard** - queue KPIs, contact volume by hour, live agent status, SLA-first queue
 - **Tickets** - omnichannel case list with status filters and text search
 - **Contacts** - customer records with tier, owner and lifetime value
@@ -20,3 +21,6 @@ npm run dev     # http://localhost:5173
 npm run build   # type-check + production build
 npm run lint
 ```
+
+Authentication is mocked (`src/auth/`) and persisted in `localStorage`. Sign in with
+`ezra@nexa.example` / `nexa1234`; the credentials are also shown on the login screen.
